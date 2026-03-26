@@ -1,0 +1,21 @@
+---
+- name: Install and start Nginx with PHP
+  hosts: web_servers
+  become: yes
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: latest
+        update_cache: yes
+
+    - name: Install PHP-FPM
+      apt:
+        name: php-fpm
+        state: latest
+
+    - name: Ensure Nginx is started and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes
